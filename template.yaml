@@ -29,6 +29,10 @@ Parameters:
   TargetPath: 
     Type: String
 
+  TargetHostKey:
+    Type: String
+    Description: "Expected SSH host public key for the target SFTP server ('<key-type> <base64-key>' or known_hosts line from ssh-keyscan)"
+
 # More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
 Globals:
   Function:
@@ -49,6 +53,7 @@ Resources:
           TARGET_HOST_NAME: !Ref TargetHostName
           TARGET_USER_NAME: !Ref TargetUserName
           TARGET_PATH: !Ref TargetPath
+          TARGET_HOST_KEY: !Ref TargetHostKey
       Policies:
       # Give Secrets Manager GetSecretValue access to your Lambda Function
       - AWSSecretsManagerGetSecretValuePolicy:
